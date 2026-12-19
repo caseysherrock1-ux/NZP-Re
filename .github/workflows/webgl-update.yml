@@ -25,7 +25,6 @@ jobs:
           sparse-checkout: |
             .well-known
             _config.yml
-            CNAME
           sparse-checkout-cone-mode: false
       - name: Prepare nightly
         run: |
@@ -35,7 +34,7 @@ jobs:
           test -s site/index.html
           test -s site/content/manifest.json
           test -s site/content/nzp/progs.dat
-          cp -R .well-known CNAME site/
+          cp -R .well-known site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
